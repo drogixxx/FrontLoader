@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>FrontLoader</AssemblyName>
+    <RootNamespace>FrontLoader</RootNamespace>
+    <Version>1.4.0</Version>                 <!-- по ней сверяются игроки в локальной игре, без нужды не менять -->
+    <Company>drogonixxx0</Company>
+    <Product>FrontLoader</Product>
+    <AssemblyTitle>FrontLoader - mod loader for Ground in Flames</AssemblyTitle>
+    <Description>Loads mods into Ground in Flames</Description>
+    <Copyright>Copyright (c) 2026 drogonixxx0</Copyright>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>CS1591</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\art\logo.png" LogicalName="logo.png" />
+    <Reference Include="GodotSharp"><HintPath>$(GameData)\GodotSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(LibDir)\0Harmony.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- EN: the launcher writes the game location here on every modded start. RU: где лежит игра, лаунчер записывает сюда при каждом запуске с модами. -->
+  <PropertyGroup>
+    <Loader>$(MSBuildThisFileDirectory)..\..\</Loader>
+  </PropertyGroup>
+  <Import Project="$(Loader)core\GamePath.props" />
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ModName>example-code</ModName>
+    <AssemblyName>$(ModName)</AssemblyName>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="$(Loader)core\FrontLoader.dll" Private="false" />
+    <Reference Include="$(Loader)core\0Harmony.dll" Private="false" />
+    <Reference Include="$(GameData)\GroundIn.dll" Private="false" />
+    <Reference Include="$(GameData)\GodotSharp.dll" Private="false" />
+    <Reference Include="$(GameData)\Arch.dll" Private="false" />
+  </ItemGroup>
+
+  <!-- EN: after the build the dll goes into the mod folder by itself. RU: после сборки dll сама попадает в папку мода. -->
+  <Target Name="PutIntoMods" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(Loader)mods\$(ModName)" />
+  </Target>
+</Project>

@@ -1,0 +1,9 @@
+{
+  "name": "Example: picture replacement",
+  "nameRu": "Пример: замена картинки",
+  "version": "1.2",
+  "author": "FrontLoader",
+  "description": "Changes the logo in the main menu. Only a picture inside, no code.",
+  "descriptionRu": "Меняет логотип в главном меню. Внутри только картинка, без кода.",
+  "gameVersion": "0.0.91"
+}

@@ -1,0 +1,84 @@
+HOW TO MAKE A MOD
+=================
+
+A mod is a folder inside "mods". The folder name is the mod's id for the loader (Latin letters, no spaces is best).
+
+  mods\my-mod\
+    mod.json      name and description (optional, but it looks nicer)
+    files\        files that replace the game's files
+    *.pck         resources exported from Godot 4.7
+    *.dll         C# code
+
+Any one of these is enough. To share a mod, pack its folder into a .zip.
+
+
+mod.json (save it as UTF-8)
+---------------------------
+{
+  "name": "My mod",
+  "version": "1.0",
+  "author": "Me",
+  "description": "What the mod does",
+  "gameVersion": "0.0.91",
+  "requires": []
+}
+requires: folder names of the mods this one cannot work without.
+The launcher also has a Russian version. To show a Russian name and description there, add
+"nameRu" and "descriptionRu". Both are optional.
+
+
+WAY 1. REPLACING FILES, NO PROGRAMMING
+--------------------------------------
+1. Press "List game files" in the launcher and find the path you need, for example
+       Assets/UI/ground_in_flames_logo.png
+2. Put your file at the same path inside "files":
+       mods\my-mod\files\Assets\UI\ground_in_flames_logo.png
+3. Done. Upper and lower case letters in the path must match.
+
+You can replace: png, jpg, webp, svg, wav, mp3, ogg, ttf, otf, json, txt, gdshader.
+Make an image the same size as in the game. If the size differs, the loader says so in the log.
+3D models (glb) and scenes cannot be replaced this way, they need a .pck.
+A ready example: mods\example-picture
+
+
+WAY 2. A .PCK FROM GODOT
+------------------------
+In Godot 4.7, build resources with the same res:// paths as in the game and export them as a PCK.
+Put the .pck right into the mod's folder.
+
+
+WAY 3. C# CODE
+--------------
+The game logic (units, weapons, prices) is written in C#, so serious mods are made this way.
+You need the .NET SDK 8 or newer.
+
+1. Press "Play with mods" in the launcher once: it writes down for the project where the game is.
+2. Copy the folder "example-code source", which is right here, and rename the copy.
+3. Change <ModName> in the .csproj, this will be the mod's folder name.
+4. Run in the project folder: dotnet build
+   The finished dll goes into mods\<ModName> by itself.
+
+The mod's class inherits from GifMod. What you can override:
+  OnLoad()              the mod is loaded, there is no menu yet
+  OnReady(tree)         first frame, the scene tree is ready
+  OnSceneLoaded(scene)  a scene has opened: menu, battle (res://Main.tscn) and so on
+  OnUpdate(delta)       every frame
+
+What you have at hand:
+  Log.Info / Log.Warn / Log.Error   writes to log.txt
+  LoadConfig<T>()                   settings in config.json in the mod's folder
+  Harmony, [HarmonyPatch]           changes the game's methods, the classes are applied automatically
+  Info.Folder                       the mod's folder on disk
+
+ILSpy or dnSpyEx are handy for reading the game's code: open
+  ...\GroundInFlames\data_GroundIn_windows_x86_64\GroundIn.dll
+Change behaviour through Harmony. Do not edit or share that file itself: it belongs to the developer.
+
+If two mods change the same file, the one higher in the launcher's list wins.
+Mods are loaded from the bottom up, the top one last. A mod from "requires" is always loaded before the one that needs it.
+
+Network and the local game:
+  A mod cannot go online: the loader refuses every connection except the local game.
+  Each player's computer calculates the battle separately, and the results must match exactly. In battle logic do not use
+  your own random numbers, the computer's clock or settings that may differ between friends. config.json is also part of
+  the mod check.

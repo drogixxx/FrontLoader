@@ -1,0 +1,9 @@
+{
+  "name": "Example: code mod",
+  "nameRu": "Пример: мод с кодом",
+  "version": "1.1",
+  "author": "FrontLoader",
+  "description": "Adds its own text to the version number in the main menu. The text can be changed in config.json in the mod's folder.",
+  "descriptionRu": "Дописывает свой текст к номеру версии в главном меню. Текст меняется в config.json в папке мода.",
+  "gameVersion": "0.0.91"
+}
